@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>หน้าสมาชิกและประวัติของฉัน | ระบบยืม-คืนหนังสือห้องสมุด</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="navbar-slot"></div>
+
+  <main class="container" style="padding: 28px 20px 48px;">
+    <div class="grid-3" style="margin-bottom: 24px; align-items: stretch;">
+      <div class="card" style="grid-column: span 2;">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title" id="member-name">กำลังโหลดข้อมูลสมาชิก...</h1>
+            <p id="member-meta" style="color: var(--text-muted); font-size: 0.9rem;"></p>
+          </div>
+          <span id="member-status-badge"></span>
+        </div>
+        <div class="grid-3" style="margin-top: 12px;">
+          <div style="background: var(--bg-subtle); padding: 12px 14px; border-radius: var(--radius-md);">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">กำลังยืมอยู่</div>
+            <div style="font-size: 1.4rem; font-weight: 700; color: var(--primary);" id="stat-active">0</div>
+          </div>
+          <div style="background: var(--bg-subtle); padding: 12px 14px; border-radius: var(--radius-md);">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">รายการจอง</div>
+            <div style="font-size: 1.4rem; font-weight: 700; color: var(--accent);" id="stat-reserves">0</div>
+          </div>
+          <div style="background: var(--bg-subtle); padding: 12px 14px; border-radius: var(--radius-md);">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">แจ้งเตือนยังไม่อ่าน</div>
+            <div style="font-size: 1.4rem; font-weight: 700; color: var(--warning);" id="stat-notifs">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="text-align: center;">
+        <div style="font-weight: 600; color: var(--primary); margin-bottom: 8px;">บัตรสมาชิกดิจิทัล (QR Code)</div>
+        <img id="member-qr-img" alt="Member QR Card" style="width: 140px; height: 140px; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 6px; background: #fff;" />
+        <div id="member-code-text" style="font-size: 0.85rem; font-weight: 600; margin-top: 8px; color: var(--text-main);"></div>
+        <div style="font-size: 0.76rem; color: var(--text-muted);">แสดง QR นี้ที่เคาน์เตอร์เพื่อยืมหนังสือ</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tab-borrows">รายการยืมและคืนของฉัน</button>
+        <button class="tab-btn" data-tab="tab-reservations">คำขอจองหนังสือ</button>
+        <button class="tab-btn" data-tab="tab-notifications">การแจ้งเตือนวันคืน</button>
+      </div>
+
+      <div id="tab-borrows" class="tab-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>หนังสือ</th>
+                <th>Barcode</th>
+                <th>วันที่ยืม</th>
+                <th>กำหนดคืน</th>
+                <th>วันที่คืนจริง</th>
+                <th>ค่าปรับ</th>
+                <th>สถานะ</th>
+                <th>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="my-borrows-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-reservations" class="tab-panel" style="display: none;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>หนังสือ</th>
+                <th>วันที่ส่งคำขอ</th>
+                <th>รหัสเล่มที่จัดสรร</th>
+                <th>กำหนดมารับ</th>
+                <th>สถานะ</th>
+                <th>หมายเหตุเจ้าหน้าที่</th>
+                <th>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="my-reservations-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-notifications" class="tab-panel" style="display: none;">
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 12px;">
+          <button id="btn-read-all" class="btn btn-outline btn-sm">ทำเครื่องหมายว่าอ่านแล้วทั้งหมด</button>
+        </div>
+        <div id="my-notifications-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">ระบบยืม-คืนหนังสือห้องสมุดกลาง • ออกแบบด้วย Node.js & MySQL</div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/pages/member.js"></script>
+</body>
+</html>

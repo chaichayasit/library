@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เข้าสู่ระบบ / สมัครสมาชิก | ระบบยืม-คืนหนังสือห้องสมุด</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="navbar-slot"></div>
+
+  <main class="container" style="padding: 40px 20px; max-width: 520px;">
+    <div class="card">
+      <div class="tabs">
+        <button class="tab-btn active" data-auth-tab="login-panel">เข้าสู่ระบบ</button>
+        <button class="tab-btn" data-auth-tab="register-panel">สมัครสมาชิกใหม่</button>
+      </div>
+
+      <form id="login-panel">
+        <div class="form-group">
+          <label class="form-label">อีเมล หรือ รหัสสมาชิก</label>
+          <input type="text" id="login-identifier" class="form-control" placeholder="เช่น member1@library.local หรือ MEM-2026-0001" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">รหัสผ่าน</label>
+          <input type="password" id="login-password" class="form-control" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">เข้าสู่ระบบ</button>
+
+        <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);">
+          <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px;">บัญชีทดสอบ (Member/Staff: <code>Library@2026</code> | Admin: <code>Admin@Library2026</code>):</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-outline btn-sm demo-fill" data-email="member1@library.local" data-pass="Library@2026">สมาชิก (Member)</button>
+            <button type="button" class="btn btn-outline btn-sm demo-fill" data-email="staff@library.local" data-pass="Library@2026">เจ้าหน้าที่ (Staff)</button>
+            <button type="button" class="btn btn-outline btn-sm demo-fill" data-email="admin@library.local" data-pass="Admin@Library2026">ผู้ดูแลระบบ (Admin)</button>
+          </div>
+        </div>
+      </form>
+
+      <form id="register-panel" style="display: none;">
+        <div class="form-group">
+          <label class="form-label">ชื่อ-นามสกุล *</label>
+          <input type="text" id="reg-fullname" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">อีเมล *</label>
+          <input type="email" id="reg-email" class="form-control" required />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">เบอร์โทรศัพท์</label>
+            <input type="text" id="reg-phone" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">คณะ / หน่วยงาน</label>
+            <input type="text" id="reg-dept" class="form-control" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">รหัสผ่าน (อย่างน้อย 6 ตัวอักษร) *</label>
+          <input type="password" id="reg-password" class="form-control" minlength="6" required />
+        </div>
+        <button type="submit" class="btn btn-accent" style="width: 100%;">สมัครสมาชิก</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">ระบบยืม-คืนหนังสือห้องสมุดกลาง • ออกแบบด้วย Node.js & MySQL</div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/pages/login.js"></script>
+</body>
+</html>

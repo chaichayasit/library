@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ค้นหาหนังสือ | ระบบยืม-คืนหนังสือห้องสมุด</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="navbar-slot"></div>
+
+  <main class="container" style="padding: 28px 20px 48px;">
+    <div class="section-header">
+      <div>
+        <h1 class="section-title" style="font-size: 1.5rem;">ค้นหาหนังสือในห้องสมุด</h1>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">ค้นหาตามชื่อเรื่อง ผู้แต่ง ISBN หมวดหมู่ หรือตรวจสอบสถานะพร้อมยืม</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 24px;">
+      <form id="filter-form" class="grid-4" style="align-items: end;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label" for="search-input">คำค้นหา</label>
+          <input type="text" id="search-input" class="form-control" placeholder="ชื่อหนังสือ, ผู้แต่ง, ISBN..." />
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label" for="category-select">หมวดหมู่</label>
+          <select id="category-select" class="form-control">
+            <option value="">ทั้งหมดทุกหมวดหมู่</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label" for="available-select">สถานะความพร้อม</label>
+          <select id="available-select" class="form-control">
+            <option value="">แสดงทั้งหมด</option>
+            <option value="1">เฉพาะเล่มที่ว่างพร้อมยืม/จอง</option>
+          </select>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button type="submit" class="btn btn-primary" style="flex: 1;">ค้นหา</button>
+          <button type="button" id="reset-filter" class="btn btn-outline">ล้างค่า</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="catalog-summary" style="margin-bottom: 14px; font-size: 0.9rem; color: var(--text-muted);"></div>
+    <div id="books-grid" class="grid-4"></div>
+    <div id="pagination-bar" style="display: flex; justify-content: center; gap: 8px; margin-top: 28px;"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">ระบบยืม-คืนหนังสือห้องสมุดกลาง • ออกแบบด้วย Node.js & MySQL</div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/pages/catalog.js"></script>
+</body>
+</html>

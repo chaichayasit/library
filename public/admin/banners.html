@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>จัดการ Banner หน้าแรก | หลังบ้านห้องสมุด</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <div id="admin-sidebar-slot"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-slot"></div>
+      <main class="admin-content">
+        <div class="card" style="margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h2 class="section-title">รายการ Banner ประชาสัมพันธ์หน้าแรก</h2>
+              <p style="font-size:0.86rem;color:var(--text-muted);">อัปโหลดรูปภาพ Banner (แนะนำขนาด 1200×360 px) เพื่อแสดงสไลด์หน้าแรก</p>
+            </div>
+            <button id="btn-open-add-banner" class="btn btn-primary">+ เพิ่ม Banner ใหม่</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ลำดับ</th>
+                  <th>รูปภาพตัวอย่าง</th>
+                  <th>หัวข้อ / คำโปรย</th>
+                  <th>ลิงก์ปลายทาง</th>
+                  <th>สถานะ</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="banners-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Banner Modal -->
+  <div class="modal-backdrop" id="banner-modal">
+    <div class="modal" style="max-width:620px;">
+      <div class="modal-header">
+        <h3 id="banner-modal-title">เพิ่ม Banner ใหม่</h3>
+        <button class="modal-close" id="close-banner-modal">&times;</button>
+      </div>
+      <form id="banner-form">
+        <input type="hidden" id="bn-id" />
+        <div class="form-group">
+          <label class="form-label">หัวข้อ Banner *</label>
+          <input type="text" id="bn-title" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">ข้อความรอง (Subtitle)</label>
+          <input type="text" id="bn-subtitle" class="form-control" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">อัปโหลดรูป Banner (JPG, PNG, WebP ไม่เกิน 4MB)</label>
+          <input type="file" id="bn-file" class="form-control" accept="image/*" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">หรือระบุ URL รูปภาพ *</label>
+          <input type="text" id="bn-image-url" class="form-control" placeholder="/uploads/banners/..." required />
+        </div>
+        <div id="bn-preview-wrap" style="margin-bottom:14px;display:none;">
+          <img id="bn-preview-img" alt="Banner Preview" style="width:100%;height:150px;object-fit:cover;border-radius:var(--radius-md);border:1px solid var(--border);" />
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label">ลิงก์เมื่อกดปุ่ม</label>
+            <input type="text" id="bn-link" class="form-control" placeholder="/catalog.html" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">ข้อความปุ่ม</label>
+            <input type="text" id="bn-btn-text" class="form-control" value="ดูเพิ่มเติม" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">ลำดับแสดงผล</label>
+            <input type="number" id="bn-order" class="form-control" value="1" min="1" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="bn-active" checked /> เปิดใช้งานแสดงผลหน้าแรก
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">บันทึก Banner</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/admin/layout.js"></script>
+  <script src="/js/admin/banners.js"></script>
+</body>
+</html>

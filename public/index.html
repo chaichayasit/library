@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>หน้าแรก | ระบบยืม-คืนหนังสือห้องสมุด</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="navbar-slot"></div>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>ระบบสืบค้น ยืม-คืน และจองหนังสือห้องสมุดอัจฉริยะ</h1>
+        <p>ค้นหาหนังสือตามชื่อเรื่อง ผู้แต่ง หรือหมวดหมู่ ตรวจสอบสถานะเล่มแบบเรียลไทม์ พร้อมบริการจองล่วงหน้าและแจ้งเตือนกำหนดคืนอัตโนมัติ</p>
+        <form id="hero-search-form" class="search-bar-hero">
+          <input type="text" id="hero-search-input" placeholder="พิมพ์ชื่อหนังสือ, ผู้แต่ง หรือรหัส ISBN..." />
+          <button type="submit" class="btn btn-primary">ค้นหาหนังสือ</button>
+        </form>
+      </div>
+      <div class="hero-quick-grid">
+        <a href="/index.html" class="hero-quick-card">
+          <h3>หน้าแรก</h3>
+          <span>ข่าวสารและหนังสือแนะนำ</span>
+        </a>
+        <a href="/catalog.html" class="hero-quick-card">
+          <h3>ค้นหาหนังสือ</h3>
+          <span>ค้นหาตามชื่อและหมวดหมู่</span>
+        </a>
+        <a href="/catalog.html?available=1" class="hero-quick-card">
+          <h3>ยืมและจอง</h3>
+          <span>ส่งคำขอยืมหรือจอง</span>
+        </a>
+        <a href="/member.html" class="hero-quick-card">
+          <h3>ประวัติของฉัน</h3>
+          <span>รายการยืมและคืน</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" style="margin-bottom: 48px;">
+    <section id="banner-section" class="banner-section" style="display: none;"></section>
+
+    <section style="margin-bottom: 36px;">
+      <div class="section-header">
+        <h2 class="section-title">ข่าวสารและประกาศจากห้องสมุด</h2>
+      </div>
+      <div id="announcements-grid" class="grid-2">
+        <div class="card">กำลังโหลดข่าวสาร...</div>
+      </div>
+    </section>
+
+    <section style="margin-bottom: 36px;">
+      <div class="section-header">
+        <h2 class="section-title">หมวดหมู่หนังสือ</h2>
+        <a href="/catalog.html" class="btn btn-outline btn-sm">ดูทั้งหมด</a>
+      </div>
+      <div id="categories-grid" class="grid-3"></div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">หนังสือแนะนำ</h2>
+        <a href="/catalog.html" class="btn btn-primary btn-sm">สืบค้นเพิ่มเติม</a>
+      </div>
+      <div id="featured-books-grid" class="grid-4">
+        <div class="card">กำลังโหลดหนังสือแนะนำ...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">ระบบยืม-คืนหนังสือห้องสมุดกลาง • ออกแบบด้วย Node.js & MySQL</div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/pages/home.js"></script>
+</body>
+</html>

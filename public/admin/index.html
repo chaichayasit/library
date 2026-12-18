@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | หลังบ้านห้องสมุด</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="admin-shell">
+    <div id="admin-sidebar-slot"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-slot"></div>
+      <main class="admin-content">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:16px;gap:10px;">
+          <button id="btn-run-reminders" class="btn btn-accent btn-sm">ตรวจสอบและส่งแจ้งเตือนวันคืนทันที</button>
+        </div>
+
+        <div class="grid-4" id="kpi-grid" style="margin-bottom: 24px;"></div>
+
+        <div class="grid-2" style="margin-bottom: 24px;">
+          <div class="card">
+            <h2 class="section-title" style="margin-bottom:14px;">สถิติการยืม-คืนรายเดือน (6 เดือนล่าสุด)</h2>
+            <canvas id="monthly-chart" height="200"></canvas>
+          </div>
+          <div class="card">
+            <h2 class="section-title" style="margin-bottom:14px;">สัดส่วนการยืมตามหมวดหมู่</h2>
+            <canvas id="category-chart" height="200"></canvas>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="section-title" style="margin-bottom:14px;">หนังสือยอดนิยม 5 อันดับ</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>ชื่อหนังสือ</th><th>หมวดหมู่</th><th>ครั้งที่ยืม</th></tr>
+                </thead>
+                <tbody id="top-books-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title" style="margin-bottom:14px;color:var(--danger);">รายการเกินกำหนดคืน (ต้องติดตาม)</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>สมาชิก</th><th>หนังสือ / Barcode</th><th>กำหนดคืน</th><th>เกิน (วัน)</th></tr>
+                </thead>
+                <tbody id="overdue-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/admin/layout.js"></script>
+  <script src="/js/admin/dashboard.js"></script>
+</body>
+</html>

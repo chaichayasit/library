@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>รายละเอียดหนังสือ | ระบบยืม-คืนหนังสือห้องสมุด</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="navbar-slot"></div>
+
+  <main class="container" style="padding: 28px 20px 48px;">
+    <div style="margin-bottom: 16px;">
+      <a href="/catalog.html" class="btn btn-outline btn-sm">← กลับหน้ารายการหนังสือ</a>
+    </div>
+
+    <div id="book-detail-container" class="card">
+      กำลังโหลดรายละเอียดหนังสือ...
+    </div>
+
+    <div class="card" style="margin-top: 24px;">
+      <div class="section-header">
+        <h2 class="section-title">รายการเล่มหนังสือและรหัส Barcode / QR</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>รหัส Barcode</th>
+              <th>รหัส QR</th>
+              <th>สภาพหนังสือ</th>
+              <th>สถานะปัจจุบัน</th>
+              <th>หมายเหตุ</th>
+            </tr>
+          </thead>
+          <tbody id="copies-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">ระบบยืม-คืนหนังสือห้องสมุดกลาง • ออกแบบด้วย Node.js & MySQL</div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/pages/book-detail.js"></script>
+</body>
+</html>

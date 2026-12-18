@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>รายงานและส่งออกข้อมูล | หลังบ้านห้องสมุด</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <div id="admin-sidebar-slot"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-slot"></div>
+      <main class="admin-content">
+        <div class="card" style="margin-bottom:20px;">
+          <form id="report-filter-form" class="grid-4" style="align-items:end;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">ตั้งแต่วันที่</label>
+              <input type="date" id="rep-start" class="form-control" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">ถึงวันที่</label>
+              <input type="date" id="rep-end" class="form-control" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">สถานะรายการ</label>
+              <select id="rep-status" class="form-control">
+                <option value="">ทั้งหมด</option>
+                <option value="borrowed">กำลังยืม</option>
+                <option value="returned">คืนแล้ว</option>
+                <option value="overdue">เกินกำหนดคืน</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary">แสดงรายงาน</button>
+            </div>
+          </form>
+
+          <div style="display:flex;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);flex-wrap:wrap;">
+            <a id="btn-export-excel" href="/api/reports/export/excel" class="btn btn-accent btn-sm">ส่งออก Excel (.xlsx)</a>
+            <a id="btn-export-csv" href="/api/reports/export/csv" class="btn btn-outline btn-sm">ส่งออก CSV (UTF-8)</a>
+            <a id="btn-export-pdf" href="/api/reports/export/pdf" class="btn btn-outline btn-sm">ส่งออก PDF (.pdf)</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">ตารางสรุปประวัติการยืม-คืน</h2>
+            <span id="report-count" style="font-size:0.88rem;color:var(--text-muted);"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>รหัสสมาชิก</th>
+                  <th>ชื่อสมาชิก</th>
+                  <th>หนังสือ</th>
+                  <th>Barcode</th>
+                  <th>วันที่ยืม</th>
+                  <th>กำหนดคืน</th>
+                  <th>วันที่คืน</th>
+                  <th>สถานะ</th>
+                  <th>ค่าปรับ</th>
+                </tr>
+              </thead>
+              <tbody id="report-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/admin/layout.js"></script>
+  <script src="/js/admin/reports.js"></script>
+</body>
+</html>

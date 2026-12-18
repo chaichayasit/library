@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ยืม-คืน และสแกน Barcode/QR | หลังบ้านห้องสมุด</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+  <div class="admin-shell">
+    <div id="admin-sidebar-slot"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-slot"></div>
+      <main class="admin-content">
+        <!-- Live Scanner Panel -->
+        <div class="card" style="margin-bottom:20px;">
+          <div class="section-header" style="margin-bottom:10px;">
+            <div>
+              <h2 class="section-title">เครื่องมือสแกน Barcode / QR Code</h2>
+              <p style="font-size:0.85rem;color:var(--text-muted);">รองรับทั้งเครื่องยิงบาร์โค้ด USB และกล้องเว็บแคม/มือถือเพื่อระบุหนังสือหรือสมาชิกทันที</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button id="btn-toggle-camera" class="btn btn-accent btn-sm">เปิดกล้องสแกน QR / Barcode</button>
+            </div>
+          </div>
+          <div id="qr-reader" style="max-width:420px;margin:0 auto;display:none;"></div>
+          <div id="scan-lookup-result" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="tabs">
+            <button class="tab-btn active" data-desk-tab="desk-borrow">ทำรายการยืมหนังสือ</button>
+            <button class="tab-btn" data-desk-tab="desk-return">ทำรายการคืนหนังสือ</button>
+            <button class="tab-btn" data-desk-tab="desk-reservations">คิวอนุมัติการจอง</button>
+            <button class="tab-btn" data-desk-tab="desk-active">รายการค้างยืมทั้งหมด</button>
+          </div>
+
+          <!-- Tab 1: Borrow -->
+          <div id="desk-borrow" class="desk-panel">
+            <form id="borrow-form" class="grid-2" style="align-items:end;">
+              <div class="form-group">
+                <label class="form-label">รหัสสมาชิก / อีเมล (หรือสแกน QR บัตรสมาชิก) *</label>
+                <div style="display:flex;gap:8px;">
+                  <input type="text" id="borrow-member" class="form-control" placeholder="เช่น MEM-2026-0001" required />
+                  <button type="button" id="btn-check-member" class="btn btn-outline">ตรวจสอบ</button>
+                </div>
+                <div id="member-preview" style="font-size:0.82rem;margin-top:6px;color:var(--text-muted);"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Barcode / QR หนังสือ *</label>
+                <div style="display:flex;gap:8px;">
+                  <input type="text" id="borrow-scan" class="form-control" placeholder="เช่น LIB-0001-01" required />
+                  <button type="button" id="btn-check-book" class="btn btn-outline">ตรวจสอบ</button>
+                </div>
+                <div id="book-preview" style="font-size:0.82rem;margin-top:6px;color:var(--text-muted);"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">จำนวนวันให้ยืม</label>
+                <input type="number" id="borrow-days" class="form-control" value="7" min="1" max="30" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">หมายเหตุ</label>
+                <input type="text" id="borrow-notes" class="form-control" placeholder="เพิ่มเติม (ถ้ามี)" />
+              </div>
+              <div style="grid-column:1/-1;">
+                <button type="submit" class="btn btn-primary">ยืนยันการยืมหนังสือ</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Tab 2: Return -->
+          <div id="desk-return" class="desk-panel" style="display:none;">
+            <form id="return-form" style="max-width:560px;">
+              <div class="form-group">
+                <label class="form-label">สแกนหรือกรอก Barcode / QR หนังสือที่นำมาคืน *</label>
+                <div style="display:flex;gap:8px;">
+                  <input type="text" id="return-scan" class="form-control" placeholder="เช่น LIB-0001-02" required />
+                  <button type="button" id="btn-preview-return" class="btn btn-outline">ดึงข้อมูลยืม</button>
+                </div>
+              </div>
+              <div id="return-preview-box" style="margin-bottom:14px;"></div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">สภาพหนังสือตอนคืน</label>
+                  <select id="return-condition" class="form-control">
+                    <option value="">ปกติ (คงเดิม)</option>
+                    <option value="good">ดีมาก</option>
+                    <option value="fair">พอใช้</option>
+                    <option value="damaged">ชำรุด (ส่งซ่อมบำรุง)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">การชำระค่าปรับ (ถ้ามี)</label>
+                  <select id="return-fine-paid" class="form-control">
+                    <option value="true">ชำระเรียบร้อยแล้ว</option>
+                    <option value="false">ค้างชำระ</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-accent">ยืนยันการรับคืนหนังสือ</button>
+            </form>
+          </div>
+
+          <!-- Tab 3: Reservations Queue -->
+          <div id="desk-reservations" class="desk-panel" style="display:none;">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ผู้ขอจอง</th>
+                    <th>หนังสือ</th>
+                    <th>เล่มว่าง</th>
+                    <th>วันที่ขอ</th>
+                    <th>สถานะ</th>
+                    <th>รหัสเล่มที่จัดสรร</th>
+                    <th>ดำเนินการ</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-res-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 4: Active Transactions -->
+          <div id="desk-active" class="desk-panel" style="display:none;">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>สมาชิก</th>
+                    <th>หนังสือ</th>
+                    <th>Barcode</th>
+                    <th>วันที่ยืม</th>
+                    <th>กำหนดคืน</th>
+                    <th>สถานะ</th>
+                    <th>คืนด่วน</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-active-tx-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/admin/layout.js"></script>
+  <script src="/js/admin/borrow-return.js"></script>
+</body>
+</html>

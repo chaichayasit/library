@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>จัดการสมาชิก | หลังบ้านห้องสมุด</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <div id="admin-sidebar-slot"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-slot"></div>
+      <main class="admin-content">
+        <div class="card" style="margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <form id="member-search-form" style="display:flex;gap:8px;flex:1;max-width:560px;">
+              <input type="text" id="member-search-input" class="form-control" placeholder="ค้นหารหัสสมาชิก, ชื่อ, อีเมล..." />
+              <select id="member-status-filter" class="form-control" style="max-width:160px;">
+                <option value="">ทุกสถานะ</option>
+                <option value="active">ใช้งานปกติ</option>
+                <option value="suspended">ระงับการใช้งาน</option>
+              </select>
+              <button type="submit" class="btn btn-outline">ค้นหา</button>
+            </form>
+            <button id="btn-open-add-member" class="btn btn-primary">+ เพิ่มสมาชิก / เจ้าหน้าที่</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>รหัสสมาชิก</th>
+                  <th>ชื่อ-นามสกุล</th>
+                  <th>อีเมล / โทร</th>
+                  <th>หน่วยงาน</th>
+                  <th>บทบาท</th>
+                  <th>กำลังยืม / โควตา</th>
+                  <th>สถานะ</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="members-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add/Edit Member Modal -->
+  <div class="modal-backdrop" id="member-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="member-modal-title">ข้อมูลสมาชิก</h3>
+        <button class="modal-close" id="close-member-modal">&times;</button>
+      </div>
+      <form id="member-form">
+        <input type="hidden" id="m-id" />
+        <div class="form-group">
+          <label class="form-label">ชื่อ-นามสกุล *</label>
+          <input type="text" id="m-fullname" class="form-control" required />
+        </div>
+        <div class="form-group" id="m-email-group">
+          <label class="form-label">อีเมล *</label>
+          <input type="email" id="m-email" class="form-control" required />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">เบอร์โทร</label>
+            <input type="text" id="m-phone" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">คณะ / หน่วยงาน</label>
+            <input type="text" id="m-dept" class="form-control" />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label">บทบาท</label>
+            <select id="m-role" class="form-control">
+              <option value="member">Member (สมาชิก)</option>
+              <option value="staff">Staff (เจ้าหน้าที่)</option>
+              <option value="admin">Admin (ผู้ดูแลระบบ)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">สถานะ</label>
+            <select id="m-status" class="form-control">
+              <option value="active">ใช้งานปกติ</option>
+              <option value="suspended">ระงับสิทธิ์</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">โควตายืม (เล่ม)</label>
+            <input type="number" id="m-limit" class="form-control" value="5" min="1" max="20" />
+          </div>
+        </div>
+        <div class="form-group" id="m-password-group">
+          <label class="form-label">รหัสผ่านเริ่มต้น</label>
+          <input type="text" id="m-password" class="form-control" value="Library@2026" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">บันทึกข้อมูล</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/admin/layout.js"></script>
+  <script src="/js/admin/members.js"></script>
+</body>
+</html>

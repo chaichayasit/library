@@ -1,0 +1,75 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: library-mysql
+    restart: unless-stopped
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: LibraryRoot@2026
+      MYSQL_DATABASE: library_db
+      TZ: Asia/Bangkok
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pLibraryRoot@2026"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: library-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      APP_URL: http://localhost:3000
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: LibraryRoot@2026
+      DB_NAME: library_db
+      DB_CONNECTION_LIMIT: 15
+      JWT_SECRET: LibraryProdSecretKey_9f8a7d6c5b4a3210_ChangeInProduction_2026
+      JWT_EXPIRES_IN: 8h
+      COOKIE_SECURE: "false"
+      DEFAULT_BORROW_DAYS: 7
+      MAX_BORROW_LIMIT: 5
+      MAX_RESERVE_LIMIT: 3
+      RESERVATION_HOLD_DAYS: 3
+      FINE_PER_DAY: 5
+      DUE_SOON_REMINDER_DAYS: 2
+      ADMIN_EMAIL: admin@library.local
+      ADMIN_PASSWORD: Admin@Library2026
+      ADMIN_FULLNAME: ผู้ดูแลระบบห้องสมุด (Admin)
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: library-phpmyadmin
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 32M
+    ports:
+      - "8080:80"
+
+volumes:
+  mysql_data:
